@@ -29,7 +29,7 @@
     "active": true,
     "targets": ["dmg"],
     "macOS": {
-      "minimumSystemVersion": "13.7.8"
+      "minimumSystemVersion": "13.0"
     },
     "icon": ["icons/icon.icns"]
   }
