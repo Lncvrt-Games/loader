@@ -15,9 +15,13 @@
       {
         "title": "Lncvrt Games Launcher",
         "width": 300,
-        "height": 300,
+        "height": 332,
         "resizable": false,
-        "maximizable": false
+        "maximizable": false,
+        "titleBarStyle": "Overlay",
+        "hiddenTitle": true,
+        "decorations": false,
+        "shadow": true
       }
     ],
     "security": {

@@ -112,13 +112,17 @@ export default function App () {
       }
 
       setState('Starting...')
-      // invoke('load')
+      invoke('load')
     })()
   }, [])
 
   return (
     <>
-      <div className='absolute left-1/2 top-[20%] -translate-x-1/2 flex flex-col items-center'>
+      <div
+        className='relative z-2 w-screen border-b border-b-(--col3) h-8.25 bg-(--col1)'
+        hidden={platform() != 'windows'}
+      />
+      <div className={`absolute left-1/2 ${platform() == 'windows' ? 'top-18' : 'top-10'} -translate-x-1/2 flex flex-col items-center`}>
         <img
           src='/Icon.png'
           width={128}
