@@ -1,6 +1,6 @@
 [package]
 name = "lncvrt-games-launcher-loader"
-version = "1.0.4"
+version = "1.1.0"
 authors = ["Lncvrt"]
 edition = "2024"
 
