@@ -13,14 +13,16 @@ import {
   readTextFile,
   writeTextFile
 } from '@tauri-apps/plugin-fs'
-import './App.css'
 import { message } from '@tauri-apps/plugin-dialog'
 
+import '@fontsource/lexend'
+import './App.css'
+
 interface LauncherUpdate {
-    id: string
-    releaseDate: number
-    downloadUrl: string
-    sha512sum: string
+  id: string
+  releaseDate: number
+  downloadUrl: string
+  sha512sum: string
 }
 
 export default function App () {
@@ -110,14 +112,20 @@ export default function App () {
       }
 
       setState('Starting...')
-      invoke('load')
+      // invoke('load')
     })()
   }, [])
 
   return (
     <>
       <div className='absolute left-1/2 top-[20%] -translate-x-1/2 flex flex-col items-center'>
-        <img src='/Icon.png' width={128} height={128} alt='' draggable={false} />
+        <img
+          src='/Icon.png'
+          width={128}
+          height={128}
+          alt=''
+          draggable={false}
+        />
         <div
           className={`${
             state == 'Loader update required' || error != '' ? 'mt-4' : 'mt-10'
@@ -136,7 +144,9 @@ export default function App () {
           <button
             hidden={error == ''}
             className='mt-4'
-            onClick={async () => await message(error, { title: 'Error', kind: 'error' })}
+            onClick={async () =>
+              await message(error, { title: 'Error', kind: 'error' })
+            }
           >
             Show error
           </button>

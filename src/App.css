@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 body {
+  font-family: 'Lexend', sans-serif;
   @apply bg-[rgb(24,24,24)] text-white select-none;
 }
 
