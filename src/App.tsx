@@ -1,12 +1,9 @@
 'use client'
 
-import Image from 'next/image'
-import Icon from './assets/Icon.png'
 import { useEffect, useState } from 'react'
 import axios from 'axios'
 import { app } from '@tauri-apps/api'
 import { invoke } from '@tauri-apps/api/core'
-import { LauncherUpdate } from './types/LauncherUpdate'
 import { openUrl } from '@tauri-apps/plugin-opener'
 import { arch, platform } from '@tauri-apps/plugin-os'
 import {
@@ -16,8 +13,16 @@ import {
   readTextFile,
   writeTextFile
 } from '@tauri-apps/plugin-fs'
+import './App.css'
 
-export default function Home () {
+interface LauncherUpdate {
+    id: string
+    releaseDate: number
+    downloadUrl: string
+    sha512sum: string
+}
+
+export default function App () {
   const [state, setState] = useState<string>('Loading...')
 
   useEffect(() => {
@@ -105,7 +110,7 @@ export default function Home () {
   return (
     <>
       <div className='absolute left-1/2 top-[20%] -translate-x-1/2 flex flex-col items-center'>
-        <Image src={Icon} width={128} height={128} alt='' draggable={false} />
+        <img src='/Icon.png' width={128} height={128} alt='' draggable={false} />
         <div
           className={`${
             state !== 'Loader update required' ? 'mt-10' : 'mt-4'

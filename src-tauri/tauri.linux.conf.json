@@ -4,10 +4,10 @@
   "version": "1.0.4",
   "identifier": "xyz.lncvrt.lncvrt-games-launcher-loader",
   "build": {
-    "beforeDevCommand": "next dev",
-    "devUrl": "http://localhost:3000",
-    "beforeBuildCommand": "next build",
-    "frontendDist": "../out"
+    "beforeDevCommand": "bun run dev",
+    "devUrl": "http://localhost:5173",
+    "beforeBuildCommand": "bun run build",
+    "frontendDist": "../dist"
   },
   "app": {
     "withGlobalTauri": true,
