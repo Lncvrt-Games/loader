@@ -12,9 +12,6 @@ use tauri_plugin_os::platform;
 use tauri_plugin_prevent_default::Flags;
 use zip::ZipArchive;
 
-#[cfg(target_os = "windows")]
-use tauri_plugin_decorum::WebviewWindowExt;
-
 #[cfg(unix)]
 use std::os::unix::fs::PermissionsExt;
 
@@ -183,18 +180,8 @@ pub fn run() {
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_fs::init())
-        .plugin(tauri_plugin_decorum::init())
         .plugin(tauri_plugin_os::init())
         .setup(|app| {
-            #[cfg(target_os = "windows")]
-            {
-                if let Some(main_window) = app.get_webview_window("main") {
-                    if let Err(e) = main_window.create_overlay_titlebar() {
-                        eprintln!("Failed to create overlay titlebar: {:?}", e);
-                    }
-                }
-            }
-
             let app_local_data_dir = match app.path().app_local_data_dir() {
                 Ok(p) => p,
                 Err(_) => return Ok(()),
